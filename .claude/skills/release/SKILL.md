@@ -6,11 +6,11 @@ disable-model-invocation: true
 
 # Publish a version
 
-1. The working tree is clean, on an up-to-date `main`, and its CI run is green.
+1. The working tree is clean, on an up-to-date `main`.
 2. Set the same version in `package.json`, `package-lock.json` (`npm version <x.y.z> --no-git-tag-version`), `Cargo.toml` (`[workspace.package]`) and `src-tauri/tauri.conf.json`. Run `cargo check` to update `Cargo.lock`.
 3. Run every check listed in `AGENTS.md`, then `npm run installer`. It fails if a file contains the name of this Mac's user. It must also write `target/release/bundle/updater/`: without the signing key it does not, and installed apps would never see the version.
 4. Try the app from the `.dmg`, not from the build folder: open the image, copy the app out, run `codesign --verify --deep --strict` on it, open it.
-5. Commit `chore: release <x.y.z>`, push, and wait for CI.
+5. Commit `chore: release <x.y.z>`, and push. The GitHub check is paused, so the checks of step 3 are the only ones.
 6. Publish:
 
    ```bash

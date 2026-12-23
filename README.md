@@ -3,7 +3,6 @@
 <img src="docs/images/banner-en.png" alt="Terabye: say bye to the terabytes your Mac doesn’t need." width="100%">
 
 [![release](https://img.shields.io/github/v/release/MathiasD07/terabye?label=release&color=74bfb0)](https://github.com/MathiasD07/terabye/releases/latest)
-[![Check](https://github.com/MathiasD07/terabye/actions/workflows/check.yml/badge.svg)](https://github.com/MathiasD07/terabye/actions/workflows/check.yml)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-17191a)
 [![license](https://img.shields.io/badge/license-MIT-17191a)](LICENSE)
 

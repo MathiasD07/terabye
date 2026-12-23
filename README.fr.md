@@ -3,7 +3,6 @@
 <img src="docs/images/banner-fr.png" alt="Terabye : dis au revoir aux téras dont ton Mac n’a pas besoin." width="100%">
 
 [![version](https://img.shields.io/github/v/release/MathiasD07/terabye?label=version&color=74bfb0)](https://github.com/MathiasD07/terabye/releases/latest)
-[![Check](https://github.com/MathiasD07/terabye/actions/workflows/check.yml/badge.svg)](https://github.com/MathiasD07/terabye/actions/workflows/check.yml)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-17191a)
 [![licence](https://img.shields.io/badge/licence-MIT-17191a)](LICENSE)
 
