@@ -24,7 +24,7 @@ fn file(home: &Path) -> PathBuf {
 }
 
 /// macOS runs an app from a temporary place when it was opened before being moved.
-fn is_settled(program: &Path) -> bool {
+pub fn is_settled(program: &Path) -> bool {
     !program.starts_with("/Volumes")
         && !program
             .components()

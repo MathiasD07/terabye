@@ -66,21 +66,6 @@ pub fn open_access() -> Result<(), String> {
     open(&[ACCESS])
 }
 
-/// macOS only applies a new permission to an app it opens itself.
-#[tauri::command]
-pub fn reopen(app: AppHandle) -> Result<(), String> {
-    let program = std::env::current_exe().map_err(|error| error.to_string())?;
-    let bundle = program.ancestors().find(|folder| {
-        folder
-            .extension()
-            .is_some_and(|extension| extension == "app")
-    });
-    let Some(bundle) = bundle else { app.restart() };
-    open(&["-n", &bundle.to_string_lossy()])?;
-    app.exit(0);
-    Ok(())
-}
-
 #[tauri::command]
 pub async fn scan(
     session: State<'_, Session>,

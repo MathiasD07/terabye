@@ -61,7 +61,7 @@ Filtre par techno, projet, ancienneté, taille ou risque. Ouvre un élément pou
 - **Tu sais ce qui part pour de bon.** Les conversations, les émulateurs Android et les restes d’apps supprimées vont à la Corbeille. Docker et les simulateurs Xcode n’en ont pas : là, c’est définitif. L’écran le dit avant que tu confirmes.
 - **Rien n’est forcé.** Une app ouverte reçoit une demande de fermeture normale, et Docker a le dernier mot sur ce dont il se sert encore.
 - **Les tailles sont vraies.** Le Finder compte plusieurs fois les copies partagées. Terabye montre la place que tu récupères vraiment.
-- **Rien ne sort de ton Mac.** Pas de compte, pas de réseau, pas de statistiques.
+- **Rien ne sort de ton Mac.** Pas de compte, pas de statistiques. Terabye demande seulement à GitHub si une nouvelle version est sortie, à l’ouverture puis une fois par jour. Ça se coupe dans les réglages.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/clean-fr-dark.webp">
@@ -80,7 +80,8 @@ Allume une règle, et Terabye nettoie chaque jour, chaque lundi ou chaque mois, 
 ## Bon à savoir
 
 - Les projets rangés sur un disque externe ne sont pas analysés.
-- Après l’installation d’une nouvelle version, macOS peut ignorer l’accès complet au disque donné à la précédente, car l’app n’est pas signée par Apple. Dans la liste, retire Terabye avec le bouton **−**, puis autorise-le à nouveau.
+- Quand une nouvelle version sort, un bouton apparaît en bas du menu : un clic l’installe et rouvre Terabye. Les versions 0.1.0 et 0.1.1 ne l’ont pas : remplace-les à la main une fois.
+- Après une mise à jour, macOS peut ignorer l’accès complet au disque donné à la précédente, car l’app n’est pas signée par Apple. Dans la liste, retire Terabye avec le bouton **−**, puis autorise-le à nouveau.
 - Pour retirer Terabye, éteins d’abord ses règles automatiques, puis mets l’app à la Corbeille.
 - Les captures montrent des projets inventés.
 

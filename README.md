@@ -61,7 +61,7 @@ Filter by technology, project, age, size or risk. Open an item to see what is in
 - **You know what is gone for good.** Conversations, Android emulators and leftovers of removed apps go to the Trash. Docker and Xcode simulators have no Trash, so theirs is final. The screen says which is which before you confirm.
 - **Nothing is forced.** An open app is asked to quit normally, and Docker has the last word on what it still uses.
 - **The sizes are real.** Finder counts shared copies several times. Terabye shows the space you actually get back.
-- **Nothing leaves your Mac.** No account, no network, no statistics.
+- **Nothing leaves your Mac.** No account, no statistics. Terabye only asks GitHub if a new version is out, when it opens and then once a day. You can turn that off in the settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/clean-en-dark.webp">
@@ -80,7 +80,8 @@ Turn on a rule, and Terabye cleans every day, every Monday or every month, once 
 ## Good to know
 
 - Projects on external disks are not scanned.
-- After installing a new version, macOS may ignore the Full Disk Access you gave to the previous one, because the app is not signed by Apple. In the list, remove Terabye with the **−** button, then allow it again.
+- When a new version is out, a button appears at the bottom of the menu: one click installs it and reopens Terabye. Versions 0.1.0 and 0.1.1 do not have it, so replace them by hand once.
+- After an update, macOS may ignore the Full Disk Access you gave to the previous one, because the app is not signed by Apple. In the list, remove Terabye with the **−** button, then allow it again.
 - To remove Terabye, turn its automatic rules off first, then move the app to the Trash.
 - The screenshots show made-up projects.
 

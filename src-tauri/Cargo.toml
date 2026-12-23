@@ -10,8 +10,10 @@ auto = { path = "../crates/auto" }
 clean = { path = "../crates/clean" }
 scan = { path = "../crates/scan" }
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 tauri = { version = "2.12.7", features = [] }
 tauri-plugin-dialog = "2.9.0"
+tauri-plugin-updater = "2.14.1"
 
 [build-dependencies]
 tauri-build = { version = "2.7.6", features = [] }

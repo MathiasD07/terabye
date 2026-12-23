@@ -86,6 +86,13 @@ export const fakeCore: Core = {
   pickFolder: () => Promise.resolve('~/Pictures'),
   readsAll: () => Promise.resolve(access),
   openAccess: () => Promise.resolve(),
+  version: () => Promise.resolve('0.1.0'),
+  // `?update` in the address shows what a new version looks like.
+  findUpdate: () => Promise.resolve(new URLSearchParams(location.search).has('update') ? { version: '0.2.0' } : null),
+  installUpdate: async () => {
+    await wait(2500)
+    throw new Error('busy')
+  },
   reopen: () => {
     access = true
     return Promise.resolve()

@@ -144,6 +144,14 @@ export const fr = {
     ignored: 'Dossiers jamais analysés',
     add: 'Ajouter un dossier',
     remove: 'Retirer',
+    version: 'Version',
+    looks: 'Chercher les nouvelles versions',
+  },
+  update: {
+    get: (version: string) => `Passer à la ${version}`,
+    running: 'Mise à jour…',
+    busy: 'Un nettoyage est en cours : réessaie une fois qu’il est fini.',
+    failed: (why: string) => `Mise à jour impossible : ${why}`,
   },
   welcome: {
     title: 'Retrouve la place perdue sur ton Mac',

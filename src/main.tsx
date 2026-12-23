@@ -8,6 +8,7 @@ import { HashRouter } from 'react-router'
 
 import { App } from './app/App'
 import { SessionProvider } from './app/SessionProvider'
+import { UpdateProvider } from './app/UpdateProvider'
 import { CoreContext } from './core/core'
 import { macCore } from './core/macCore'
 import { fakeCore } from './fake/fakeCore'
@@ -28,11 +29,13 @@ createRoot(root).render(
     <I18nProvider>
       <CoreContext value={core}>
         <SessionProvider start={start}>
-          <Tooltip.Provider delay={350}>
-            <HashRouter>
-              <App />
-            </HashRouter>
-          </Tooltip.Provider>
+          <UpdateProvider>
+            <Tooltip.Provider delay={350}>
+              <HashRouter>
+                <App />
+              </HashRouter>
+            </Tooltip.Provider>
+          </UpdateProvider>
         </SessionProvider>
       </CoreContext>
     </I18nProvider>

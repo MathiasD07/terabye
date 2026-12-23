@@ -70,4 +70,7 @@ export const macCore: Core = {
   readsAll: () => invoke('reads_all'),
   openAccess: () => invoke('open_access'),
   reopen: () => invoke('reopen'),
+  version: () => invoke('version'),
+  findUpdate: () => invoke('find_update'),
+  installUpdate: () => invoke('install_update'),
 }

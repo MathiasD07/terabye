@@ -41,5 +41,11 @@
         "applicationFolderPosition": { "x": 480, "y": 160 }
       }
     }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IENFODU1OEU4OTJGQjE3RUUKUldUdUYvdVM2RmlGemtnOTU2Z1lUSDJGZ01zZXN1N2FISEo1UDVqUHFZZDFLQXM2VlJsMFFCZm8K",
+      "endpoints": ["https://github.com/MathiasD07/terabye/releases/latest/download/latest.json"]
+    }
   }
 }

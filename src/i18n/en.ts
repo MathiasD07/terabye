@@ -132,6 +132,14 @@ export const en: Texts = {
     ignored: 'Folders never scanned',
     add: 'Add a folder',
     remove: 'Remove',
+    version: 'Version',
+    looks: 'Look for new versions',
+  },
+  update: {
+    get: version => `Update to ${version}`,
+    running: 'Updating…',
+    busy: 'A cleanup is running: try again once it is done.',
+    failed: why => `Update failed: ${why}`,
   },
   welcome: {
     title: 'Get back the space your Mac lost',

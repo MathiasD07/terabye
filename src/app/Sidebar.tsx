@@ -11,6 +11,7 @@ import { Hint } from '../shared/ui/hint'
 import { TECH_ICON } from '../shared/ui/tech'
 import { useMedia } from '../shared/useMedia'
 import { useSession } from './session'
+import { UpdateButton } from './UpdateButton'
 
 type LinkProps = { to: string; icon: LucideIcon; label: string; amount?: string; wide: boolean }
 
@@ -97,6 +98,7 @@ export function Sidebar() {
         </Block>
       </div>
       <div className={cn('grid gap-1 pb-3', wide ? 'px-3' : 'justify-items-center')}>
+        <UpdateButton wide={wide} />
         <Entry wide={wide} to="/settings" icon={SettingsIcon} label={t.nav.settings} />
         <FreeSpace wide={wide} />
       </div>

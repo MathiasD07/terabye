@@ -4,12 +4,14 @@ import type { ReactNode } from 'react'
 
 import { MODES, useColorMode } from '../../app/colorMode'
 import { PRECIOUS, useSession } from '../../app/session'
+import { useUpdate } from '../../app/update'
 import { useAccess } from '../../app/useAccess'
 import { useCore } from '../../core/core'
 import { LANGUAGES, useI18n } from '../../i18n/context'
 import { Button } from '../../shared/ui/button'
 import { Page } from '../../shared/ui/page'
 import { Segments } from '../../shared/ui/segments'
+import { Switch } from '../../shared/ui/switch'
 
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
@@ -24,6 +26,7 @@ export function SettingsPage() {
   const { precious, setPrecious } = useSession()
   const [ignored, setIgnored] = useState<string[]>([])
   const { given, asked, ask } = useAccess()
+  const { version, looks, setLooks } = useUpdate()
   const core = useCore()
   useEffect(() => {
     void core.ignored().then(setIgnored)
@@ -87,6 +90,14 @@ export function SettingsPage() {
             ))}
           </ul>
         </section>
+        <div className="divide-y divide-line rounded-xl bg-card shadow-lift">
+          <Row label={text.looks}>
+            <Switch label={text.looks} checked={looks} onChange={setLooks} />
+          </Row>
+          <Row label={text.version}>
+            <span className="text-soft tabular-nums">{version}</span>
+          </Row>
+        </div>
       </div>
     </Page>
   )

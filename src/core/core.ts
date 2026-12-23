@@ -18,6 +18,8 @@ export type Step = { id: string; bytes: number; kept?: Reason }
 /** `confirmed`: the careful items accepted one by one; `definitive`: nothing goes to the Trash. */
 export type Orders = { confirmed: ReadonlySet<string>; definitive: boolean }
 
+export type Newer = { version: string }
+
 /** The only way to the engine: a screen does not know whether it is real or fake. */
 export type Core = {
   disk: () => Promise<Disk>
@@ -43,6 +45,12 @@ export type Core = {
   openAccess: () => Promise<void>
   /** Closes the app and opens it again: macOS only applies the permission then. */
   reopen: () => Promise<void>
+  /** The version of this app. */
+  version: () => Promise<string>
+  /** The version published after this one, or nothing. */
+  findUpdate: () => Promise<Newer | null>
+  /** Installs it and reopens the app. Fails with `moved` when the app is not in Applications yet, `busy` during a cleanup. */
+  installUpdate: () => Promise<void>
 }
 
 export const CoreContext = createContext<Core | null>(null)

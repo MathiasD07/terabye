@@ -18,7 +18,7 @@ This repository is public. Whatever you commit is there for good.
 - `crates/scan/`: the scan, no interface. It only reads. `folder.rs` reads a folder, `weight.rs` weighs it, `code.rs` finds projects, `tools.rs`, `apps.rs` and `docker.rs` find the rest, `model.rs` holds the shapes sent to the screen.
 - `crates/clean/`: deletion. `guard.rs` asks the last questions before deleting, `files.rs` and `docker.rs` delete, `quit.rs` closes an app, `history.rs` keeps track of cleanups.
 - `crates/auto/`: automatic cleanup. `settings.rs` keeps the rules and the ignored folders, `calendar.rs` tells if a rule is due, `agent.rs` sets the macOS wake-up, `lib.rs` does one run.
-- `src-tauri/`: the window and its commands (`commands.rs`). The screen sends an identifier, never a path.
+- `src-tauri/`: the window, its commands (`commands.rs`) and the updates (`updates.rs`). The screen sends an identifier, never a path.
 - `src/core/core.ts`: the only way to the engine. In its window the app talks to the real one (`macCore.ts`); in a browser, to `src/fake/fakeCore.ts`.
 - `src/model/`: data shapes and pure rules (filters, groups, treemap), tested next to the code.
 - `src/features/<screen>/`: one folder per screen. `src/shared/ui/`: shared components.
@@ -38,7 +38,7 @@ cargo fmt --check
 cargo clippy --workspace --all-targets
 cargo test --workspace
 cargo run --release -p scan --example scan-mac    # the scan without the interface; it only reads
-npm run installer                  # the .dmg, in target/release/bundle/dmg/
+npm run installer                  # the .dmg, in target/release/bundle/dmg/, and the update files if this Mac has the signing key
 ```
 
 A change is done when `npm run check`, clippy (no warning) and the Rust tests pass. For a screen, also look at it in light, dark and in a narrow window.
@@ -70,6 +70,12 @@ A change is done when `npm run check`, clippy (no warning) and the Rust tests pa
 - **The wake-up exists only while a rule is on**: `~/Library/LaunchAgents/app.terabye.auto.plist` runs `terabye --auto` every hour. With nothing to do, it closes right away. A Mac that was off on Monday catches up the next day.
 - **The threshold is a total**, across all projects.
 - A rule that is turned on waits for its next date. One cleanup at a time, window included (`clean::lock`).
+
+## Update rules
+
+- **The only network request**: `latest.json` of the latest GitHub release, when the app opens and then at most once a day. Turned off in the settings, nothing is asked. A development build never looks.
+- **Nothing is installed without a click**, during a cleanup, or without the project's signature: its public key is in `tauri.conf.json`, the private one never enters the repository.
+- To see the button on fake data: `http://localhost:1430/?update`.
 
 ## Design
 

@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod commands;
+mod updates;
 
 use auto::agent::ARGUMENT;
 use auto::settings::Settings;
@@ -15,12 +16,16 @@ fn main() {
     let _ = commands::home().and_then(|home| commands::wake(&home, &Settings::read(&home)));
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(commands::Session::default())
         .invoke_handler(tauri::generate_handler![
             commands::disk,
             commands::reads_all,
             commands::open_access,
-            commands::reopen,
+            updates::reopen,
+            updates::version,
+            updates::find_update,
+            updates::install_update,
             commands::scan,
             commands::stop_scan,
             commands::reveal,
