@@ -1,19 +1,28 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod commands;
+mod notices;
 mod updates;
 
 use auto::agent::ARGUMENT;
 use auto::settings::Settings;
+use auto::words::summary;
 
 fn main() {
     if std::env::args().nth(1).as_deref() == Some(ARGUMENT) {
         // Woken by macOS with nobody watching: the next run will try again.
-        let _ = commands::home().map(|home| auto::tick(&home));
+        if let Ok(home) = commands::home()
+            && let Ok(freed) = auto::tick(&home)
+            && !freed.is_empty()
+        {
+            let (title, text) = summary(&freed, Settings::read(&home).language.as_deref());
+            notices::send(&title, &text);
+        }
         return;
     }
     // The app may have moved since: the wake-up follows. A refusal will show when a rule is turned on.
     let _ = commands::home().and_then(|home| commands::wake(&home, &Settings::read(&home)));
+    let _listener = notices::listen();
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
@@ -35,6 +44,8 @@ fn main() {
             commands::quit,
             commands::rules,
             commands::save_rule,
+            commands::save_language,
+            notices::watch_notices,
             commands::ignored,
             commands::save_ignored,
             commands::pick_folder,

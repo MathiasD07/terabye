@@ -5,6 +5,7 @@ import { useCore } from '../core/core'
 import type { Found, Rule, Run } from '../core/core'
 import { after, withoutApp } from '../features/clean/plan'
 import type { Steps } from '../features/clean/plan'
+import { useI18n } from '../i18n/context'
 import { isLocked } from '../model/find'
 import type { Disk, Item, Project } from '../model/types'
 import { usePref } from '../shared/usePref'
@@ -14,6 +15,7 @@ import type { Phase } from './session'
 /** What every screen shares: the scan, the current choices and the open cleanup. */
 export function SessionProvider({ start, children }: { start: Phase; children: ReactNode }) {
   const core = useCore()
+  const { lang } = useI18n()
   // A new object per scan: starting one during another really starts from zero.
   const [stage, setStage] = useState<{ phase: Phase }>({ phase: start })
   const { phase } = stage
@@ -42,6 +44,16 @@ export function SessionProvider({ start, children }: { start: Phase; children: R
     window.addEventListener('focus', refresh)
     return () => window.removeEventListener('focus', refresh)
   }, [refresh])
+
+  useEffect(() => void core.saveLanguage(lang), [core, lang])
+
+  // A click on a notification shows what was just cleaned.
+  useEffect(() => {
+    core.onNotice(() => {
+      refresh()
+      location.hash = '#/history'
+    })
+  }, [core, refresh])
 
   const scan = useCallback(() => {
     setFound([])

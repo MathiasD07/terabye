@@ -69,7 +69,7 @@ Filter by technology, project, age, size or risk. Open an item to see what is in
 
 ## Let it run on its own
 
-Turn on a rule, and Terabye cleans every day, every Monday or every month, once a threshold is passed, even when the app is closed. Everything is off by default, and a rule only touches what can be rebuilt or reinstalled. A project that is a command-line tool is always left alone.
+Turn on a rule, and Terabye cleans every day, every Monday or every month, once a threshold is passed, even when the app is closed. A notification then tells you how much space came back. Everything is off by default, and a rule only touches what can be rebuilt or reinstalled. A project that is a command-line tool is always left alone.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/automatic-en-dark.webp">

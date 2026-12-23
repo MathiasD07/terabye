@@ -41,6 +41,9 @@ pub struct Settings {
     /// Written as on screen, with `~`.
     pub ignored: Vec<String>,
     pub rules: Vec<Rule>,
+    /// The language of the screens, for the notifications.
+    #[serde(default)]
+    pub language: Option<String>,
 }
 
 /// At first, nothing cleans itself.
@@ -63,6 +66,7 @@ impl Default for Settings {
                 rule(RuleName::Caches, Every::Month, 5),
                 rule(RuleName::Sleepers, Every::Monday, 0),
             ],
+            language: None,
         }
     }
 }

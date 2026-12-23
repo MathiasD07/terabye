@@ -78,7 +78,7 @@ pub fn reopen(app: AppHandle) -> Result<(), String> {
 }
 
 /// The `.app` this program lives in; none during development.
-fn bundle() -> Option<PathBuf> {
+pub fn bundle() -> Option<PathBuf> {
     let program = std::env::current_exe().ok()?;
     program
         .ancestors()

@@ -80,6 +80,9 @@ export const fakeCore: Core = {
     free += bytes
     runs = [{ id: `r${runs.length + 1}`, days: 0, by: 'hand', bytes, count: items.length, trash, techs: [...new Set(items.map(({ tech }) => tech))] }, ...runs]
   },
+  saveLanguage: () => Promise.resolve(),
+  // In the console, `dispatchEvent(new Event('notice'))` plays a click.
+  onNotice: clicked => window.addEventListener('notice', clicked),
   quit: () => wait(700).then(() => true),
   openTrash: () => Promise.resolve(),
   reveal: () => Promise.resolve(),

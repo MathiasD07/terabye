@@ -21,6 +21,8 @@ use tauri::ipc::Channel;
 use tauri::{AppHandle, State, async_runtime};
 use tauri_plugin_dialog::DialogExt;
 
+use crate::notices;
+
 /// The macOS setting that opens every folder to an app.
 const ACCESS: &str = "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles";
 
@@ -235,13 +237,18 @@ pub fn rules() -> Result<Vec<Rule>, String> {
 /// Sets or removes the macOS wake-up, depending on whether a rule is on.
 pub fn wake(home: &Path, settings: &Settings) -> Result<(), String> {
     let program = std::env::current_exe().map_err(|error| error.to_string())?;
-    agent::set(home, &program, settings.rules.iter().any(|rule| rule.on)).map_err(|refusal| {
+    let on = settings.rules.iter().any(|rule| rule.on);
+    agent::set(home, &program, on).map_err(|refusal| {
         match refusal {
             // The screen knows this word and says what to do.
             Refusal::Moved => "moved".to_owned(),
             Refusal::Failed(why) => why,
         }
-    })
+    })?;
+    if on {
+        notices::ask();
+    }
+    Ok(())
 }
 
 /// Nothing is saved if macOS refuses the wake-up: a rule that is on really works.
@@ -254,6 +261,18 @@ pub async fn save_rule(rule: Rule) -> Result<(), String> {
     set(&mut wanted);
     wake(&home, &wanted)?;
     Settings::change(&home, set)
+        .map(|_| ())
+        .map_err(|error| error.to_string())
+}
+
+/// Written only when it changes: the screen says it each time it opens.
+#[tauri::command]
+pub fn save_language(language: String) -> Result<(), String> {
+    let home = home()?;
+    if Settings::read(&home).language.as_ref() == Some(&language) {
+        return Ok(());
+    }
+    Settings::change(&home, |settings| settings.language = Some(language))
         .map(|_| ())
         .map_err(|error| error.to_string())
 }

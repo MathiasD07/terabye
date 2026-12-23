@@ -3,6 +3,7 @@
 pub mod agent;
 pub mod calendar;
 pub mod settings;
+pub mod words;
 
 use std::collections::HashSet;
 use std::path::Path;
@@ -21,8 +22,8 @@ use settings::{Last, Settings};
 /// A size in gigabytes, the way macOS counts them.
 const GIGA: u64 = 1_000_000_000;
 
-/// Runs the rules that are due.
-pub fn tick(home: &Path) -> std::io::Result<()> {
+/// Runs the rules that are due, and says what each one gave back.
+pub fn tick(home: &Path) -> std::io::Result<Vec<(RuleName, u64)>> {
     let settings = Settings::read(home);
     let now = calendar::now();
     let today = Today::read(now);
@@ -35,11 +36,11 @@ pub fn tick(home: &Path) -> std::io::Result<()> {
         .filter(|name| *name != RuleName::Docker || Local::find().is_some())
         .collect();
     if due.is_empty() {
-        return Ok(());
+        return Ok(Vec::new());
     }
     // The window is already cleaning: try again in an hour.
     let Some(_lock) = clean::lock(home) else {
-        return Ok(());
+        return Ok(Vec::new());
     };
     // Written down before starting: an interrupted cleanup does not start again every hour.
     Settings::change(home, |settings| {
@@ -81,7 +82,7 @@ pub fn tick(home: &Path) -> std::io::Result<()> {
         by: By::Auto,
         ..Run::default()
     };
-    let mut freed: Vec<(RuleName, u64)> = Vec::new();
+    let mut freed: Vec<(RuleName, u64)> = due.iter().map(|name| (*name, 0)).collect();
     let mut saved = Ok(());
     // Nothing is confirmed: a careful item would stay in place even if a rule targeted it by mistake.
     let cleaner = Cleaner {
@@ -94,22 +95,26 @@ pub fn tick(home: &Path) -> std::io::Result<()> {
         run.add(item, &step);
         if step.bytes > 0 {
             saved = history::save(home, &run);
-            freed.extend(item.rule.map(|rule| (rule, step.bytes)));
+            for (_, bytes) in freed
+                .iter_mut()
+                .filter(|(name, _)| item.rule == Some(*name))
+            {
+                *bytes += step.bytes;
+            }
         }
     });
+    freed.retain(|(_, bytes)| *bytes > 0);
     Settings::change(home, |settings| {
         for rule in &mut settings.rules {
-            let bytes = freed
-                .iter()
-                .filter(|(name, _)| *name == rule.name)
-                .map(|(_, bytes)| bytes)
-                .sum();
-            if bytes > 0 {
-                rule.last = Some(Last { at: now, bytes });
+            if let Some((_, bytes)) = freed.iter().find(|(name, _)| *name == rule.name) {
+                rule.last = Some(Last {
+                    at: now,
+                    bytes: *bytes,
+                });
             }
         }
     })?;
-    saved
+    saved.map(|()| freed)
 }
 
 fn search(mac: &Mac) -> Vec<Item> {
@@ -166,7 +171,7 @@ mod tests {
     fn a_due_rule_cleans_only_what_it_targets() {
         let home = home();
         turn_on(home.path(), 0, 0);
-        tick(home.path()).expect("run");
+        let freed = tick(home.path()).expect("run");
         assert!(!home.path().join("code/one/target").exists());
         assert!(!home.path().join("code/two/target").exists());
         assert!(
@@ -191,6 +196,7 @@ mod tests {
                 .map(|last| last.bytes)
         };
         assert_eq!(last(RuleName::Rust), Some(shown[0].bytes));
+        assert_eq!(freed, [(RuleName::Rust, shown[0].bytes)]);
         assert_eq!(last(RuleName::Sleepers), None);
     }
 
@@ -226,7 +232,7 @@ mod tests {
         for (over, checked) in [(1, 0), (0, calendar::now())] {
             let home = home();
             turn_on(home.path(), over, checked);
-            tick(home.path()).expect("run");
+            assert_eq!(tick(home.path()).expect("run"), []);
             assert!(home.path().join("code/one/target/debug/app").exists());
         }
         let home = home();

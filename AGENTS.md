@@ -17,12 +17,12 @@ This repository is public. Whatever you commit is there for good.
 
 - `crates/scan/`: the scan, no interface. It only reads. `folder.rs` reads a folder, `weight.rs` weighs it, `code.rs` finds projects, `tools.rs`, `apps.rs` and `docker.rs` find the rest, `model.rs` holds the shapes sent to the screen.
 - `crates/clean/`: deletion. `guard.rs` asks the last questions before deleting, `files.rs` and `docker.rs` delete, `quit.rs` closes an app, `history.rs` keeps track of cleanups.
-- `crates/auto/`: automatic cleanup. `settings.rs` keeps the rules and the ignored folders, `calendar.rs` tells if a rule is due, `agent.rs` sets the macOS wake-up, `lib.rs` does one run.
-- `src-tauri/`: the window, its commands (`commands.rs`) and the updates (`updates.rs`). The screen sends an identifier, never a path.
+- `crates/auto/`: automatic cleanup. `settings.rs` keeps the rules and the ignored folders, `calendar.rs` tells if a rule is due, `agent.rs` sets the macOS wake-up, `words.rs` writes the notification, `lib.rs` does one run.
+- `src-tauri/`: the window, its commands (`commands.rs`), the notifications (`notices.rs`) and the updates (`updates.rs`). The screen sends an identifier, never a path.
 - `src/core/core.ts`: the only way to the engine. In its window the app talks to the real one (`macCore.ts`); in a browser, to `src/fake/fakeCore.ts`.
 - `src/model/`: data shapes and pure rules (filters, groups, treemap), tested next to the code.
 - `src/features/<screen>/`: one folder per screen. `src/shared/ui/`: shared components.
-- `src/i18n/`: every text, in English and French. No text written directly in a screen; `en.ts` has the same keys as `fr.ts`.
+- `src/i18n/`: every text, in English and French. No text written directly in a screen; only the notification is written elsewhere (`words.rs`), because no screen is open then; `en.ts` has the same keys as `fr.ts`.
 
 ## Commands
 
@@ -45,7 +45,7 @@ A change is done when `npm run check`, clippy (no warning) and the Rust tests pa
 
 ## Scan rules
 
-- **Size shown = space really given back**: APFS clones and hard links only count when the item holds all of them. `unsafe` code lives in `folder.rs` and `calls.rs`, nowhere else.
+- **Size shown = space really given back**: APFS clones and hard links only count when the item holds all of them. `unsafe` code lives in `folder.rs` and `calls.rs`, and in `notices.rs` for the notifications, nowhere else.
 - **A Rust build is known by its `.rustc_info.json`**, not by the name `target`, hidden folders and worktrees included.
 - **A worktree is found wherever git put it**: each repository writes down where its own are, `/tmp` and hidden folders included. Outside the home folder, only a worktree known to its repository can be cleaned.
 - **Another language** takes one line in `BUILDS` (`code.rs`: a folder, and the file next to it that proves it) or `CACHES` (`tools.rs`).
@@ -69,6 +69,7 @@ A change is done when `npm run check`, clippy (no warning) and the Rust tests pa
 - **Everything is off by default**, and a rule only targets what can be rebuilt or reinstalled (`RuleName::of` in `model.rs`). It goes through the same checks as the window.
 - **The wake-up exists only while a rule is on**: `~/Library/LaunchAgents/app.terabye.auto.plist` runs `terabye --auto` every hour. With nothing to do, it closes right away. A Mac that was off on Monday catches up the next day.
 - **The threshold is a total**, across all projects.
+- **A run that deleted something says so** in a notification, and a click on it opens the history. macOS asks for the permission when a first rule is turned on, and keeps it from one version to the next. It refuses it to an app in a temporary folder: test from another place.
 - A rule that is turned on waits for its next date. One cleanup at a time, window included (`clean::lock`).
 
 ## Update rules

@@ -1,5 +1,6 @@
 import { createContext, use } from 'react'
 
+import type { Lang } from '../i18n/format'
 import type { Disk, Item, Project, RuleName } from '../model/types'
 
 /** A past cleanup; `trash` is what still waits in the Trash. */
@@ -27,6 +28,10 @@ export type Core = {
   rules: () => Promise<Rule[]>
   /** Fails with `moved` when the app is not in Applications yet. */
   saveRule: (rule: Rule) => Promise<void>
+  /** The language of the notifications, which the engine writes on its own. */
+  saveLanguage: (language: Lang) => Promise<void>
+  /** Called at each click on a notification, the one that opened the app included. */
+  onNotice: (clicked: () => void) => void
   /** The folders never scanned, written as on screen. */
   ignored: () => Promise<string[]>
   saveIgnored: (folders: readonly string[]) => Promise<void>

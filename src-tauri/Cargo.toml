@@ -7,7 +7,11 @@ publish.workspace = true
 
 [dependencies]
 auto = { path = "../crates/auto" }
+block2 = "0.6.2"
 clean = { path = "../crates/clean" }
+objc2 = "0.6.5"
+objc2-foundation = "0.3.2"
+objc2-user-notifications = "0.3.2"
 scan = { path = "../crates/scan" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

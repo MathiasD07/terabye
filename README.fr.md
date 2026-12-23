@@ -69,7 +69,7 @@ Filtre par techno, projet, ancienneté, taille ou risque. Ouvre un élément pou
 
 ## Le laisser faire tout seul
 
-Allume une règle, et Terabye nettoie chaque jour, chaque lundi ou chaque mois, une fois un seuil dépassé, même app fermée. Tout est éteint au départ, et une règle ne touche qu’à ce qui se recompile ou se réinstalle. Un projet qui est un outil en ligne de commande est toujours laissé tranquille.
+Allume une règle, et Terabye nettoie chaque jour, chaque lundi ou chaque mois, une fois un seuil dépassé, même app fermée. Une notification te dit alors combien de place est revenue. Tout est éteint au départ, et une règle ne touche qu’à ce qui se recompile ou se réinstalle. Un projet qui est un outil en ligne de commande est toujours laissé tranquille.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/automatic-fr-dark.webp">
