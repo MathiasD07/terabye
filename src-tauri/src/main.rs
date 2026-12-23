@@ -20,6 +20,7 @@ fn main() {
             commands::disk,
             commands::reads_all,
             commands::open_access,
+            commands::reopen,
             commands::scan,
             commands::stop_scan,
             commands::reveal,

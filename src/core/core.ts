@@ -41,6 +41,8 @@ export type Core = {
   /** macOS lets every folder be read. */
   readsAll: () => Promise<boolean>
   openAccess: () => Promise<void>
+  /** Closes the app and opens it again: macOS only applies the permission then. */
+  reopen: () => Promise<void>
 }
 
 export const CoreContext = createContext<Core | null>(null)

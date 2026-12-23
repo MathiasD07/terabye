@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import { MODES, useColorMode } from '../../app/colorMode'
 import { PRECIOUS, useSession } from '../../app/session'
+import { useAccess } from '../../app/useAccess'
 import { useCore } from '../../core/core'
 import { LANGUAGES, useI18n } from '../../i18n/context'
 import { Button } from '../../shared/ui/button'
@@ -22,10 +23,9 @@ export function SettingsPage() {
   const [mode, setMode] = useColorMode()
   const { precious, setPrecious } = useSession()
   const [ignored, setIgnored] = useState<string[]>([])
-  const [readsAll, setReadsAll] = useState(false)
+  const { given, asked, ask } = useAccess()
   const core = useCore()
   useEffect(() => {
-    void core.readsAll().then(setReadsAll)
     void core.ignored().then(setIgnored)
   }, [core])
   const ignore = (folders: string[]) => {
@@ -50,11 +50,11 @@ export function SettingsPage() {
         </div>
         <div className="divide-y divide-line rounded-xl bg-card shadow-lift">
           <Row label={text.access}>
-            {readsAll ? (
+            {given ? (
               <span className="text-soft">{text.accessGiven}</span>
             ) : (
-              <Button variant="secondary" onClick={() => void core.openAccess()}>
-                {text.accessOpen}
+              <Button variant="secondary" onClick={asked ? () => void core.reopen() : ask}>
+                {asked ? t.welcome.reopen : text.accessOpen}
               </Button>
             )}
           </Row>

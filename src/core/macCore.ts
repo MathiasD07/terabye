@@ -69,4 +69,5 @@ export const macCore: Core = {
   pickFolder: () => invoke('pick_folder'),
   readsAll: () => invoke('reads_all'),
   openAccess: () => invoke('open_access'),
+  reopen: () => invoke('reopen'),
 }

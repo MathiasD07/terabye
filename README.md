@@ -25,6 +25,7 @@ For a Mac with an Apple chip, on macOS 13 or later.
 1. Download the `.dmg` from the [latest release](https://github.com/MathiasD07/terabye/releases/latest), open it, and drag **Terabye** into **Applications**.
 2. Open Terabye from Applications. macOS blocks it the first time, because the app is not signed with a paid Apple developer account: click **Done**.
 3. Go to **System Settings › Privacy & Security**, scroll down to “Terabye was blocked” and click **Open Anyway**. macOS will not ask again.
+4. Terabye offers to turn on **Full Disk Access**, so it misses nothing. Switch it on in the list, then click **Reopen Terabye**: macOS only applies it when the app starts. You can also scan without it.
 
 On an Intel Mac, you can [build it yourself](#build-it-yourself); that has not been tested yet.
 
@@ -79,7 +80,7 @@ Turn on a rule, and Terabye cleans every day, every Monday or every month, once 
 ## Good to know
 
 - Projects on external disks are not scanned.
-- Give Terabye **Full Disk Access** in System Settings if you want it to miss nothing. It works without it.
+- After installing a new version, macOS may ignore the Full Disk Access you gave to the previous one, because the app is not signed by Apple. In the list, remove Terabye with the **−** button, then allow it again.
 - To remove Terabye, turn its automatic rules off first, then move the app to the Trash.
 - The screenshots show made-up projects.
 

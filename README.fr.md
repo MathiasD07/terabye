@@ -25,6 +25,7 @@ Pour un Mac avec une puce Apple, sous macOS 13 ou plus récent.
 1. Télécharge le `.dmg` de la [dernière version](https://github.com/MathiasD07/terabye/releases/latest), ouvre-le, et glisse **Terabye** dans **Applications**.
 2. Ouvre Terabye depuis Applications. macOS le bloque la première fois, car l’app n’est pas signée avec un compte développeur Apple payant : clique **Terminé**.
 3. Va dans **Réglages Système › Confidentialité et sécurité**, descends jusqu’à « Terabye a été bloqué » et clique **Ouvrir quand même**. macOS ne le redemande plus.
+4. Terabye propose l’**accès complet au disque**, pour ne rien rater. Active-le dans la liste, puis clique **Rouvrir Terabye** : macOS ne l’applique qu’au démarrage de l’app. Tu peux aussi analyser sans.
 
 Sur un Mac Intel, tu peux [le compiler toi-même](#le-compiler-toi-même) ; ça n’a pas encore été testé.
 
@@ -79,7 +80,7 @@ Allume une règle, et Terabye nettoie chaque jour, chaque lundi ou chaque mois, 
 ## Bon à savoir
 
 - Les projets rangés sur un disque externe ne sont pas analysés.
-- Donne à Terabye l’**accès complet au disque** dans Réglages Système si tu veux qu’il ne rate rien. Il marche aussi sans.
+- Après l’installation d’une nouvelle version, macOS peut ignorer l’accès complet au disque donné à la précédente, car l’app n’est pas signée par Apple. Dans la liste, retire Terabye avec le bouton **−**, puis autorise-le à nouveau.
 - Pour retirer Terabye, éteins d’abord ses règles automatiques, puis mets l’app à la Corbeille.
 - Les captures montrent des projets inventés.
 

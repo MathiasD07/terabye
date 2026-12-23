@@ -43,6 +43,7 @@ const FOUND = [...CODE, ...SYSTEM].toSorted((a, b) => a.path.length - b.path.len
 
 let free = 23.4e9
 let ignored: string[] = []
+let access = false
 
 /** A fake engine: same answers as the real one, without reading or deleting anything. */
 export const fakeCore: Core = {
@@ -83,8 +84,12 @@ export const fakeCore: Core = {
   openTrash: () => Promise.resolve(),
   reveal: () => Promise.resolve(),
   pickFolder: () => Promise.resolve('~/Pictures'),
-  readsAll: () => Promise.resolve(true),
+  readsAll: () => Promise.resolve(access),
   openAccess: () => Promise.resolve(),
+  reopen: () => {
+    access = true
+    return Promise.resolve()
+  },
 }
 
 export const ALL_FOUND = FOUND

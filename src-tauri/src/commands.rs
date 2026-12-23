@@ -36,7 +36,7 @@ pub struct Session {
 const PATIENCE: Duration = Duration::from_secs(10);
 
 pub fn home() -> Result<PathBuf, String> {
-    std::env::home_dir().ok_or_else(|| "Dossier personnel introuvable".to_owned())
+    std::env::home_dir().ok_or_else(|| "Home folder not found".to_owned())
 }
 
 /// Starts a macOS program without waiting for it.
@@ -50,7 +50,7 @@ fn open(args: &[&str]) -> Result<(), String> {
 
 #[tauri::command]
 pub fn disk() -> Result<Disk, String> {
-    scan::calls::disk(&home()?).ok_or_else(|| "Disque illisible".to_owned())
+    scan::calls::disk(&home()?).ok_or_else(|| "Disk not readable".to_owned())
 }
 
 /// This file is only readable with full disk access.
@@ -64,6 +64,21 @@ pub fn reads_all() -> bool {
 #[tauri::command]
 pub fn open_access() -> Result<(), String> {
     open(&[ACCESS])
+}
+
+/// macOS only applies a new permission to an app it opens itself.
+#[tauri::command]
+pub fn reopen(app: AppHandle) -> Result<(), String> {
+    let program = std::env::current_exe().map_err(|error| error.to_string())?;
+    let bundle = program.ancestors().find(|folder| {
+        folder
+            .extension()
+            .is_some_and(|extension| extension == "app")
+    });
+    let Some(bundle) = bundle else { app.restart() };
+    open(&["-n", &bundle.to_string_lossy()])?;
+    app.exit(0);
+    Ok(())
 }
 
 #[tauri::command]

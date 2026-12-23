@@ -1,6 +1,8 @@
 import { motion } from 'motion/react'
+import { useCallback, useEffect } from 'react'
 
 import { useSession } from '../../app/session'
+import { useAccess } from '../../app/useAccess'
 import { useCore } from '../../core/core'
 import { useI18n } from '../../i18n/context'
 import { Button } from '../../shared/ui/button'
@@ -21,25 +23,29 @@ const Name = () => (
 export function WelcomePage() {
   const { t } = useI18n()
   const { scan } = useSession()
+  const { given, asked, ask } = useAccess()
   const core = useCore()
-  const skip = () => {
+  const start = useCallback(() => {
     localStorage.setItem('terabye-seen', 'yes')
     scan()
-  }
+  }, [scan])
+  useEffect(() => {
+    if (given) start()
+  }, [given, start])
   return (
     <div className="flex h-dvh flex-col">
       <div data-tauri-drag-region className="h-(--bar) shrink-0" />
       <main className="flex flex-1 flex-col items-center justify-center gap-10 px-8 pb-20 text-center">
         <Name />
         <div className="grid max-w-md gap-2">
-          <h1 className="text-xl font-semibold tracking-tight text-balance">{t.welcome.title}</h1>
-          <p className="text-soft text-pretty">{t.welcome.text}</p>
+          <h1 className="text-xl font-semibold tracking-tight text-balance">{asked ? t.welcome.askedTitle : t.welcome.title}</h1>
+          <p className="text-soft text-pretty">{asked ? t.welcome.askedText : t.welcome.text}</p>
         </div>
         <div className="flex gap-2">
-          <Button size="lg" onClick={() => void core.openAccess()}>
-            {t.welcome.allow}
+          <Button size="lg" onClick={asked ? () => void core.reopen() : ask}>
+            {asked ? t.welcome.reopen : t.welcome.allow}
           </Button>
-          <Button size="lg" variant="ghost" onClick={skip}>
+          <Button size="lg" variant="ghost" onClick={start}>
             {t.welcome.skip}
           </Button>
         </div>
