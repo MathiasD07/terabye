@@ -53,12 +53,15 @@ pub fn disk() -> Result<Disk, String> {
     scan::calls::disk(&home()?).ok_or_else(|| "Disk not readable".to_owned())
 }
 
-/// This file is only readable with full disk access.
+/// Only readable with Full Disk Access. The same database in the home folder is gone since macOS 27.
+const PROTECTED: [&str; 2] = [
+    "/Library/Application Support/com.apple.TCC/TCC.db",
+    "/Library/Preferences/com.apple.TimeMachine.plist",
+];
+
 #[tauri::command]
 pub fn reads_all() -> bool {
-    home().is_ok_and(|home| {
-        File::open(home.join("Library/Application Support/com.apple.TCC/TCC.db")).is_ok()
-    })
+    PROTECTED.iter().any(|file| File::open(file).is_ok())
 }
 
 #[tauri::command]
@@ -277,4 +280,15 @@ pub async fn pick_folder(app: AppHandle) -> Result<Option<String>, String> {
     let path = folder.and_then(|folder| folder.into_path().ok());
     let home = home()?;
     Ok(path.map(|path| scan::mac::show(&home, &path)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Without one of them, the screen would say the access is missing forever.
+    #[test]
+    fn this_mac_has_a_file_that_proves_full_disk_access() {
+        assert!(PROTECTED.iter().any(|file| Path::new(file).exists()));
+    }
 }
