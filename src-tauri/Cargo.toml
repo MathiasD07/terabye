@@ -1,0 +1,20 @@
+[package]
+name = "terabye"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+auto = { path = "../crates/auto" }
+clean = { path = "../crates/clean" }
+scan = { path = "../crates/scan" }
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2.12.7", features = [] }
+tauri-plugin-dialog = "2.9.0"
+
+[build-dependencies]
+tauri-build = { version = "2.7.6", features = [] }
+
+[lints]
+workspace = true

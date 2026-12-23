@@ -1,0 +1,22 @@
+name: Find something new
+description: A tool, a language or an app Terabye should know about
+labels: [enhancement]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool?
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Which folders does it fill?
+      placeholder: ~/Library/Caches/…
+    validations:
+      required: true
+  - type: textarea
+    id: after
+    attributes:
+      label: What happens once they are deleted?
+      description: Does the tool recreate them on its own? A link to its documentation helps a lot.

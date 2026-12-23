@@ -1,0 +1,20 @@
+[package]
+name = "auto"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+clean = { path = "../clean" }
+plist = "1"
+rustix = { version = "1", features = ["process"] }
+scan = { path = "../scan" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

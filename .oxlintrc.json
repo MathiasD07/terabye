@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "react", "unicorn", "oxc", "import", "jsx-a11y", "promise", "vitest"],
+  "categories": { "correctness": "error", "suspicious": "error", "perf": "error", "pedantic": "error" },
+  "options": { "typeAware": true, "denyWarnings": true, "reportUnusedDisableDirectives": "error" },
+  "env": { "browser": true, "es2024": true },
+  "ignorePatterns": ["dist/**", "src-tauri/**"],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "typescript/strict-boolean-expressions": "off",
+    "typescript/consistent-return": "off",
+    "unicorn/explicit-length-check": "off",
+    "unicorn/no-negated-condition": "off",
+    "unicorn/prefer-query-selector": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "oxc/no-map-spread": "off",
+    "import/max-dependencies": "off",
+    "typescript/no-confusing-void-expression": ["error", { "ignoreArrowShorthand": true }],
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
+    "eslint/max-lines": ["error", { "max": 300, "skipBlankLines": true, "skipComments": true }],
+    "eslint/max-lines-per-function": ["error", { "max": 120, "skipBlankLines": true, "skipComments": true }]
+  }
+}
