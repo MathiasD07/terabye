@@ -56,7 +56,7 @@ Filter by technology, project, age, size or risk. Open an item to see what is in
 
 ## How it stays safe
 
-- **Three levels.** _Safe_ is recreated on its own. _Check first_ is worth a look. _Careful_ may lose data, and never goes without being confirmed one by one.
+- **Three levels.** _Safe_ is recreated on its own. _Check first_ needs something from you to come back, such as reinstalling a project’s packages. _Careful_ may lose data, and never goes without being confirmed one by one.
 - **Everything is checked again right before deletion.** A folder in use, being built, or changed since the scan stays where it is, and Terabye tells you why.
 - **You know what is gone for good.** Conversations, Android emulators and leftovers of removed apps go to the Trash. Docker and Xcode simulators have no Trash, so theirs is final. The screen says which is which before you confirm.
 - **Nothing is forced.** An open app is asked to quit normally, and Docker has the last word on what it still uses.
@@ -70,7 +70,7 @@ Filter by technology, project, age, size or risk. Open an item to see what is in
 
 ## Let it run on its own
 
-Turn on a rule, and Terabye cleans every day, every Monday or every month, once a threshold is passed, even when the app is closed. Everything is off by default, and a rule only touches what is recreated on its own.
+Turn on a rule, and Terabye cleans every day, every Monday or every month, once a threshold is passed, even when the app is closed. Everything is off by default, and a rule only touches what can be rebuilt or reinstalled. A project that is a command-line tool is always left alone.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/automatic-en-dark.webp">

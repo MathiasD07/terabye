@@ -56,7 +56,7 @@ Filtre par techno, projet, ancienneté, taille ou risque. Ouvre un élément pou
 
 ## Comment il évite la casse
 
-- **Trois niveaux.** _Sans risque_ se recrée tout seul. _À vérifier_ mérite un coup d’œil. _Attention_ peut faire perdre des données, et ne part jamais sans être confirmé un par un.
+- **Trois niveaux.** _Sans risque_ se recrée tout seul. _À vérifier_ te demande un geste pour revenir, comme réinstaller les paquets d’un projet. _Attention_ peut faire perdre des données, et ne part jamais sans être confirmé un par un.
 - **Tout est revérifié juste avant de supprimer.** Un dossier qui sert, qui compile ou qui a changé depuis l’analyse reste en place, et Terabye te dit pourquoi.
 - **Tu sais ce qui part pour de bon.** Les conversations, les émulateurs Android et les restes d’apps supprimées vont à la Corbeille. Docker et les simulateurs Xcode n’en ont pas : là, c’est définitif. L’écran le dit avant que tu confirmes.
 - **Rien n’est forcé.** Une app ouverte reçoit une demande de fermeture normale, et Docker a le dernier mot sur ce dont il se sert encore.
@@ -70,7 +70,7 @@ Filtre par techno, projet, ancienneté, taille ou risque. Ouvre un élément pou
 
 ## Le laisser faire tout seul
 
-Allume une règle, et Terabye nettoie chaque jour, chaque lundi ou chaque mois, une fois un seuil dépassé, même app fermée. Tout est éteint au départ, et une règle ne touche qu’à ce qui se recrée tout seul.
+Allume une règle, et Terabye nettoie chaque jour, chaque lundi ou chaque mois, une fois un seuil dépassé, même app fermée. Tout est éteint au départ, et une règle ne touche qu’à ce qui se recompile ou se réinstalle. Un projet qui est un outil en ligne de commande est toujours laissé tranquille.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/automatic-fr-dark.webp">

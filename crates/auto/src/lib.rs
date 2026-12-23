@@ -195,6 +195,33 @@ mod tests {
     }
 
     #[test]
+    fn a_sleeping_project_that_is_a_command_keeps_its_packages() {
+        let home = home();
+        let old = std::time::SystemTime::now() - std::time::Duration::from_secs(200 * 86_400);
+        for (project, text) in [("one", r#"{"bin": "cli.js"}"#), ("two", "{}")] {
+            let folder = home.path().join("code").join(project);
+            fs::create_dir_all(folder.join("node_modules/package")).expect("folder");
+            fs::write(
+                folder.join("node_modules/package/index.js"),
+                vec![7_u8; 25 << 20],
+            )
+            .expect("file");
+            fs::write(folder.join("package.json"), text).expect("file");
+            for file in ["package.json", "node_modules/package/index.js"] {
+                fs::File::options()
+                    .write(true)
+                    .open(folder.join(file))
+                    .and_then(|file| file.set_modified(old))
+                    .expect("date");
+            }
+        }
+        turn_on(home.path(), 0, 0);
+        tick(home.path()).expect("run");
+        assert!(home.path().join("code/one/node_modules").exists());
+        assert!(!home.path().join("code/two/node_modules").exists());
+    }
+
+    #[test]
     fn nothing_goes_below_the_threshold_twice_a_day_or_without_a_rule() {
         for (over, checked) in [(1, 0), (0, calendar::now())] {
             let home = home();

@@ -52,6 +52,7 @@ A change is done when `npm run check`, clippy (no warning) and the Rust tests pa
 - **A mounted folder is not walked** (`mounted`): `~/OrbStack` is a view of Docker images, not files on the disk.
 - **Three levels**: safe (recreated on its own), check first, careful (may lose data). A careful item never goes without being confirmed one by one.
 - **When in doubt, don't show it**: a leftover from a removed app must have been idle for 30 days, with no app, vendor or tool of the same name on the Mac.
+- **What a project needs to run is never safe** (`vendor`, `node_modules`, virtual environments, builds of other languages): macOS does not record that a program ran, so a tool used every day can look idle. A date only ever means "last changed". A project that declares a command (`bin`, `[project.scripts]`) is also left out of the automatic rules.
 - **Never while in use**: neither a build in progress nor the cache of an open app.
 - What is recreated is deleted right away. Conversations, emulators, crash reports and app leftovers go to the Trash, unless the "Permanent" setting is on. Docker and Xcode simulators have no Trash.
 
@@ -65,7 +66,7 @@ A change is done when `npm run check`, clippy (no warning) and the Rust tests pa
 
 ## Automatic cleanup rules
 
-- **Everything is off by default**, and a rule only targets what is recreated (`RuleName::of` in `model.rs`). It goes through the same checks as the window.
+- **Everything is off by default**, and a rule only targets what can be rebuilt or reinstalled (`RuleName::of` in `model.rs`). It goes through the same checks as the window.
 - **The wake-up exists only while a rule is on**: `~/Library/LaunchAgents/app.terabye.auto.plist` runs `terabye --auto` every hour. With nothing to do, it closes right away. A Mac that was off on Monday catches up the next day.
 - **The threshold is a total**, across all projects.
 - A rule that is turned on waits for its next date. One cleanup at a time, window included (`clean::lock`).

@@ -17,10 +17,10 @@ const RULES: Partial<Record<Kind, RuleName>> = {
 }
 const PACKAGES = new Set<Kind>(['nodeModules', 'vendor', 'venv', 'codeBuild'])
 
-/** A fake item; sizes are in GB. Unless stated otherwise, it is recreated on its own. */
+/** A fake item; sizes are in GB. Unless stated otherwise, it is recreated on its own, except what a project needs to run. */
 export const make =
   (tech: Tech, kind: Kind) =>
-  (name: string, path: string, size: number, { idle = 0, level = 'safe', removal = 'delete', notes = [], parts = [], ...rest }: Rest = {}): Item => ({
+  (name: string, path: string, size: number, { idle = 0, level = PACKAGES.has(kind) ? 'check' : 'safe', removal = 'delete', notes = [], parts = [], ...rest }: Rest = {}): Item => ({
     id: `${kind}:${path}`,
     tech,
     kind,

@@ -146,7 +146,7 @@ pub struct Item {
     pub bytes: u64,
     pub level: Level,
     pub removal: Removal,
-    /// Days since the last use, when known.
+    /// Days since the last change, when known.
     pub idle: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub project: Option<String>,

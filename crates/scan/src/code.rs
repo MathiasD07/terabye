@@ -40,8 +40,6 @@ const BUILDS: [(&str, &str); 14] = [
     (".stack-work", "stack.yaml"),
     ("dist-newstyle", "cabal.project"),
 ];
-/// An installed package stays "to check" as long as its project is in use.
-const ASLEEP: u32 = 30;
 /// A newer build would probably be compiled again today.
 const FRESH: u32 = 2;
 /// A smaller project log does not deserve a line.
@@ -521,15 +519,29 @@ fn describe(mac: &Mac, spot: &Spot, used: Option<i64>) -> Find {
             }
         }
         Kind::NodeModules | Kind::Vendor | Kind::Venv | Kind::CodeBuild => {
+            // macOS does not record that a program ran: a project nobody edits may still be used every day.
             find.used = used;
-            if served || used.is_none_or(|moment| mac.days_since(moment) < ASLEEP) {
-                find.level = Level::Check;
-            }
+            find.level = Level::Check;
+            find.by_hand = has_command(parent);
         }
         Kind::ProjectLog => find.level = Level::Check,
         _ => {}
     }
     find
+}
+
+/// The project declares a command to run: its last change says nothing about its last use.
+fn has_command(project: &Path) -> bool {
+    let read = |name: &str| fs::read_to_string(project.join(name)).unwrap_or_default();
+    let has_bin = |name: &str| {
+        serde_json::from_str::<serde_json::Value>(&read(name))
+            .is_ok_and(|file| file.get("bin").is_some_and(|bin| !bin.is_null()))
+    };
+    let python = read("pyproject.toml");
+    has_bin("composer.json")
+        || has_bin("package.json")
+        || python.contains("[project.scripts]")
+        || python.contains("[tool.poetry.scripts]")
 }
 
 /// The last build shows on the first- and second-level folders.
@@ -630,6 +642,7 @@ mod tests {
     use std::fs;
 
     use super::*;
+    use crate::model::RuleName;
 
     /// A fake Mac in a temporary folder: each path is created with a small file.
     fn mac(files: &[&str]) -> (tempfile::TempDir, Mac) {
@@ -956,6 +969,51 @@ mod tests {
                 .map(|find| find.targets[0].clone())
                 .collect::<Vec<_>>(),
             [dir.path().join(".builds/shared-build")]
+        );
+    }
+
+    #[test]
+    fn what_a_project_needs_to_run_is_never_safe_and_a_command_escapes_the_rules() {
+        let (dir, mut mac) = mac(&[
+            "code/site/composer.json",
+            "code/site/vendor/autoload.php",
+            "code/cli/composer.json",
+            "code/cli/vendor/autoload.php",
+            "code/script/package.json",
+            "code/script/node_modules/one/index.js",
+            "code/robot/pyproject.toml",
+            "code/robot/.venv/pyvenv.cfg",
+        ]);
+        for (file, text) in [
+            ("site/composer.json", r#"{"type": "project"}"#),
+            ("cli/composer.json", r#"{"bin": ["cli"]}"#),
+            ("script/package.json", r#"{"bin": {"script": "run.js"}}"#),
+            (
+                "robot/pyproject.toml",
+                "[project.scripts]\nrobot = \"a:b\"\n",
+            ),
+        ] {
+            fs::write(dir.path().join("code").join(file), text).expect("file");
+        }
+        mac.now += 200 * 86_400;
+        let mut seen: Vec<_> = explore(&mac)
+            .finds
+            .into_iter()
+            .map(|mut find| {
+                find.min = 0;
+                let item = find.weigh(&mac).expect("item");
+                (item.name, item.level, item.rule)
+            })
+            .collect();
+        seen.sort_by(|a, b| a.0.cmp(&b.0));
+        assert_eq!(
+            seen,
+            [
+                ("cli".to_owned(), Level::Check, None),
+                ("robot".to_owned(), Level::Check, None),
+                ("script".to_owned(), Level::Check, None),
+                ("site".to_owned(), Level::Check, Some(RuleName::Sleepers)),
+            ]
         );
     }
 

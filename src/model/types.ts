@@ -73,7 +73,7 @@ export type Item = {
   bytes: number
   level: Level
   removal: Removal
-  /** Days since the last use; nothing when nobody records it, like Docker. */
+  /** Days since the last change; nothing when nobody records it, like Docker. */
   idle: number | null
   project?: string
   worktree?: string

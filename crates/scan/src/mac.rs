@@ -162,12 +162,14 @@ pub struct Find {
     pub removal: Removal,
     pub project: Option<String>,
     pub worktree: Option<String>,
-    /// The last use, when file dates do not tell.
+    /// The last change, when the dates of the files to delete do not tell.
     pub used: Option<i64>,
     pub notes: Vec<Note>,
     pub owner: Option<App>,
     /// Details the folder's content.
     pub detailed: bool,
+    /// Never deleted by an automatic rule.
+    pub by_hand: bool,
     /// Too small or used too recently, the item is not shown.
     pub min: u64,
     pub min_idle: u32,
@@ -192,6 +194,7 @@ impl Find {
             notes: Vec::new(),
             owner: None,
             detailed: false,
+            by_hand: false,
             min: MIN,
             min_idle: 0,
         }
@@ -255,7 +258,7 @@ impl Find {
             worktree: self.worktree,
             notes: self.notes,
             parts,
-            rule: RuleName::of(self.kind, self.level, Some(idle)),
+            rule: RuleName::of(self.kind, self.level, Some(idle)).filter(|_| !self.by_hand),
             place: Place::Files(self.targets),
             owner: self.owner,
         }
